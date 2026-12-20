@@ -6,7 +6,7 @@ function mountPortfolio(){
       ['Deep dive',40,4], ['Movie night',52,5], ['Cat languages',35,6], ['Japan',34,7], ['Football',39,8]
     ],
     ai:[
-      ['Desert chase',45,'ai-1'], ['Forest duel',44,'ai-2'], ['Desert chase · Alt cut',42,'ai-3']
+      ['Vending Machine Attack',45,'ai-vending'], ['Forest duel',44,'ai-2'], ['Desert chase · Alt cut',42,'ai-3']
     ]
   }
   const apps={
