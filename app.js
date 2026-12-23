@@ -44,15 +44,18 @@ function enter(){
 function linkedPlugin(){
   return location.hash==='#plugins'?0:pluginNames.findIndex(name=>'#'+name.toLowerCase()===location.hash)
 }
-function clearPluginLink(){
-  if(linkedPlugin()<0)return
+function linkedApp(){
+  if(location.hash==='#shorts')return 'shorts'
+  if(linkedPlugin()>=0)return 'plugins'
+}
+function clearDesktopLink(id){
+  if(id!==linkedApp())return
   const url=new URL(location.href)
   url.hash=''
   try{history.replaceState(null,'',url.href)}catch{location.hash=''}
 }
 function leave(){
   if(!inside||traveling)return
-  clearPluginLink()
   traveling=true
   portfolio.clear()
   desktop.inert=true
@@ -72,9 +75,11 @@ function ready(isInside){
 const room=Room.make({stage,glass,desktop,light,glow:get('glow'),enter,ready})
 const portfolio=mountPortfolio()
 function openDeepLink(){
-  if(linkedPlugin()<0||traveling)return
+  const app=linkedApp()
+  if(!app||traveling)return
   if(!inside)room.skipToDesktop()
-  portfolio.showPlugins(linkedPlugin())
+  if(app==='shorts')portfolio.showShorts()
+  else portfolio.showPlugins(linkedPlugin())
 }
 openDeepLink()
 window.addEventListener('hashchange',openDeepLink)

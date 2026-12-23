@@ -7,10 +7,15 @@ function mountPortfolio(){
     ],
     ai:[
       ['Vending Machine Attack',45,'ai-vending'], ['Forest duel',44,'ai-2'], ['Desert chase · Alt cut',42,'ai-3']
+    ],
+    shorts:[
+      ['Night Courier',18,'night-courier'], ['Winter Coat',37,'winter-coat'], ['Bear Dance',8,'bear-dance'],
+      ['Coin Express',16,'coin-express'], ['Moon Dunk',17,'moon-dunk']
     ]
   }
   const apps={
-    about:['About me','file'], work:['My work','folder'], ai:['AI videos','ai'], plugins:['Plugins','plugins'], player:['Video player','player'],
+    about:['About me','file'], work:['My work','folder'], ai:['AI videos','ai'], shorts:['AI Shorts','shorts'],
+    plugins:['Plugins','plugins'], player:['Video player','player'],
     contact:['Contact','contact'], photo:['Wallpaper','photo'], settings:['Settings','settings'],intro:['Intro.mp4','work']
   }
   const shortcuts=get('shortcuts'), dock=get('dock'), windows=get('windows')
@@ -20,11 +25,12 @@ function mountPortfolio(){
   function launcher(id,label=apps[id][0]){
     return '<button data-app="'+id+'" title="'+label+'">'+appIcon(apps[id][1])+'<span>'+label+'</span></button>'
   }
-  shortcuts.innerHTML=['work','ai','plugins','about','contact','intro'].map(id=>launcher(id,id==='about'?'About me.txt':undefined)).join('')
-  menu.querySelector('.programs').innerHTML=['work','ai','plugins','player','intro'].map(id=>launcher(id)).join('')
+  const libraries=Object.keys(folders)
+  shortcuts.innerHTML=[...libraries,'plugins','about','contact','intro'].map(id=>launcher(id,id==='about'?'About me.txt':undefined)).join('')
+  menu.querySelector('.programs').innerHTML=[...libraries,'plugins','player','intro'].map(id=>launcher(id)).join('')
   menu.querySelector('.places').innerHTML=['about','contact','photo','settings'].map(id=>launcher(id)).join('')
   get('bar').querySelector('[data-desktop]').innerHTML=appIcon('desktop')
-  dock.innerHTML=['about','work','ai','plugins','player','contact','photo','settings'].map(id=>launcher(id)).join('')+
+  dock.innerHTML=['about',...libraries,'plugins','player','contact','photo','settings'].map(id=>launcher(id)).join('')+
     '<button data-exit>'+appIcon('exit')+'<span>Back to room</span></button>'
   for(const button of dock.querySelectorAll('button'))button.removeAttribute('title')
   function startMenu(show){
@@ -44,13 +50,14 @@ function mountPortfolio(){
   setInterval(time,10000);time()
   const stack=[]
   let folder='work',clip=0,wallpaper='Hill'
-  const grid={work:true,ai:true}
+  const grid=Object.fromEntries(libraries.map(id=>[id,true]))
+  const runtime=seconds=>Math.floor(seconds/60)+':'+String(seconds%60).padStart(2,'0')
   function content(id){
     if(id==='plugins')return ''
     if(folders[id]){
       const clips=folders[id]
       return '<div class="library"><div class="tools">'+appIcon(apps[id][1])+'<strong>'+apps[id][0]+'</strong><span>'+clips.length+' videos</span><button data-layout aria-label="Change layout"></button></div><div class="clips">'+
-        clips.map(([name,duration,file],i)=>'<button data-clip="'+i+'"><div class="film"><img src="assets/media/'+file+'.webp" alt=""><i></i><small>0:'+duration+'</small></div><span>'+name+'</span></button>').join('')+
+        clips.map(([name,duration,file],i)=>'<button data-clip="'+i+'"><div class="film"><img src="assets/media/'+file+'.webp" alt=""><i></i><small>'+runtime(duration)+'</small></div><span>'+name+'</span></button>').join('')+
         '</div></div>'
     }
     if(id==='about')return `
@@ -105,7 +112,7 @@ function mountPortfolio(){
     video?.pause()
     if(minimize)win.hidden=true
     else {
-      if(win.dataset.window==='plugins')clearPluginLink()
+      clearDesktopLink(win.dataset.window)
       win.showcase?.destroy()
       stack.splice(stack.indexOf(win),1)
       win.task.classList.remove('running')
@@ -205,8 +212,8 @@ function mountPortfolio(){
         back.dataset.app=folder
         back.textContent=apps[folder][0]
         const fault=win.querySelector('.fault')
-        fault.href=folder==='ai'?'assets/media/'+file+'.mp4':'https://miarktosfx.ace.me/'
-        fault.textContent=folder==='ai'?'Open video ↗':'Open video on my original site ↗'
+        fault.href=folder==='work'?'https://miarktosfx.ace.me/':'assets/media/'+file+'.mp4'
+        fault.textContent=folder==='work'?'Open video on my original site ↗':'Open video ↗'
         fault.hidden=true;video.onerror=()=>{if(video.hasAttribute('src'))fault.hidden=false}
         video.poster='assets/media/'+file+'.webp'
         video.src='assets/media/'+file+'.mp4'
@@ -263,6 +270,7 @@ function mountPortfolio(){
   })
   return {
     showAbout(){open('about')},
+    showShorts(){open('shorts')},
     showPlugins(index){open('plugins',undefined,index)},
     clear(){startMenu(false);desktopRestore=[];while(stack.length)close(stack.at(-1))},
     closeTop(){

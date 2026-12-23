@@ -61,7 +61,7 @@ body.inside #desktop{opacity:1}
 #bar>button .art{width:21px;height:21px}
 #start[aria-expanded=true]{background:#2461d1}
 .spacer{flex:1}
-#dock .art{width:var(--icon);height:var(--icon);filter:drop-shadow(0 2px 2px #0b153652)}
+#dock .art{width:min(var(--icon),calc((100vw - 80px)/10));aspect-ratio:1;height:auto;filter:drop-shadow(0 2px 2px #0b153652)}
 #dock{position:absolute;display:flex;gap:clamp(3px,.6vw,11px);left:50%;bottom:var(--safe);transform:translateX(-50%);align-items:center;z-index:3;padding:8px 11px 11px;background:linear-gradient(#eff7ff8c 0%,#dceaff4d 50%,#dbe7efa6 100%);box-shadow:inset 0 1px #ffffff90,0 2px 14px #09163959;backdrop-filter:blur(16px) saturate(1.3);border:1px solid #fffc;border-bottom-color:#b1bfce99;border-radius:22px}
 #dock button{position:relative;flex:none}
 #dock .art{transition:transform .19s cubic-bezier(.15,.55,.3,1.3);transform-origin:center bottom}
@@ -157,6 +157,12 @@ body.inside #desktop{opacity:1}
 
 /* Project browser and player */
 [data-window="work"]{width:min(720px,100%)}
+[data-window="shorts"]{width:min(920px,100%)}
+[data-window="shorts"] .clips:not(.list) .film{aspect-ratio:9/14}
+[data-window="shorts"] .film i{inset:auto auto 6px 6px;width:28px;height:28px}
+@media(min-width:681px){
+  [data-window="shorts"] .clips:not(.list){grid-template-columns:repeat(5,1fr)}
+}
 [data-window="ai"]{width:min(840px,100%)}
 [data-window="ai"] .clips:not(.list){grid-template-columns:repeat(3,1fr)}
 [data-window="ai"] .clips .film{aspect-ratio:16/9}
@@ -184,7 +190,7 @@ body.inside #desktop{opacity:1}
 .list .film small{right:1px;bottom:1px}
 [data-window="player"]{--player-height:clamp(440px,86cqh,900px);height:min(100%,var(--player-height));width:clamp(min(324px,100%),calc((var(--player-height) - 72px)*.5625),100%);background:#050608;color:#fff}
 [data-window="player"].landscape{width:min(760px,100%);height:min(100%,500px)}
-:is([data-window=work],[data-window=ai]).large .content{background:#fff;container-type:size}
+:is([data-window=work],[data-window=ai],[data-window=shorts]).large .content{background:#fff;container-type:size}
 .large .clips:not(.list){max-width:clamp(640px,calc(160cqh - 206px),1200px);margin:auto}
 .large .tools{position:sticky;top:0;z-index:1}
 .large .clips.list{max-width:1100px;margin:auto}
@@ -203,7 +209,7 @@ body.inside #desktop{opacity:1}
   #bar .user{font-size:14px}
   #start-menu :is(.programs,.places) button{font-size:13px;gap:6px;padding:8px 4px}
   #dock{padding:6px 8px 10px;border-radius:16px}
-  #dock .art{width:min(var(--icon),calc((100vw - 60px)/9));height:min(var(--icon),calc((100vw - 60px)/9))}
+  #dock .art{width:min(var(--icon),calc((100vw - 64px)/10));height:min(var(--icon),calc((100vw - 64px)/10))}
   .title{min-height:40px;justify-content:flex-start;padding-left:13px}
   .title strong{max-width:calc(100% - 132px)}
   .caption-buttons button{width:41px}
@@ -213,9 +219,9 @@ body.inside #desktop{opacity:1}
   .tools{padding:6px 14px}
   .papers{padding:14px}
 }
-@media(min-height:660px) and (max-height:785px){
-  #shortcuts{gap:7px}
-  #shortcuts .art{width:48px;height:48px}
+@media(min-height:660px) and (max-height:980px){
+  #shortcuts{gap:clamp(5px,calc(4vh - 24px),15px)}
+  #shortcuts .art{width:clamp(42px,calc(9vh - 22px),64px);height:auto;aspect-ratio:1}
 }
 @media(max-height:520px){
   #desktop{--safe:max(5px,env(safe-area-inset-bottom));--icon:36px}

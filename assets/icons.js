@@ -76,6 +76,12 @@ const appIcon=(()=>{
   }
   shapes.ai=shapes.folder+`<g transform="translate(9 9) scale(.88)">${play}</g>
     <path d="M47 3Q48 13 57 14Q48 15 47 25Q46 15 37 14Q46 13 47 3Z" fill="#6efaff" stroke="#2267bc" stroke-width="1.5"/>`
+  shapes.shorts=shapes.folder+`<g transform="rotate(8 44 38)">
+    <rect x="29" y="16" width="31" height="45" rx="6" fill="url(#xp-ink)" stroke="#fff" stroke-width="1.5"/>
+    <rect x="32" y="20" width="25" height="34" rx="3" fill="url(#xp-blue)"/>
+    <path d="M40 28l13 9-13 9z" fill="#fff" stroke="#1551a1"/>
+    <path d="M41 57h7" stroke="white" stroke-width="2" stroke-linecap="round"/>
+    </g><path d="M29 9Q30 19 39 20Q30 21 29 31Q28 21 19 20Q28 19 29 9Z" fill="#6efaff" stroke="#2267bc" stroke-width="1.5"/>`
   document.querySelector('.defs').insertAdjacentHTML('beforeend','<defs>'+gradients+'</defs>'+Object.entries(shapes).map(([id,path])=>'<symbol id="icon-'+id+'" viewBox="0 0 64 64">'+path+'</symbol>').join(''))
   return id=>'<svg class="art" aria-hidden="true"><use href="#icon-'+id+'"/></svg>'
 })()
